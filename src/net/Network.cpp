@@ -74,6 +74,8 @@ xmrig::Network::Network(Controller *controller) :
 
     if (pools.donateLevel() > 0) {
         m_donate = new DonateStrategy(controller, this);
+    } else {
+        m_donate = nullptr;
     }
 
     m_timer = new Timer(this, kTickInterval, kTickInterval);
